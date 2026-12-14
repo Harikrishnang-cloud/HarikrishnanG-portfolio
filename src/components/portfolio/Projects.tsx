@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Building2, ShoppingBag, Users, GraduationCap, Trophy, Plane, BookOpen, Bot, Zap, CheckCircle2, Globe2, Workflow, Sparkles, ArrowRight, ShieldCheck, Database, Mail, TableProperties, ZoomIn, X } from "lucide-react";
+import { ExternalLink, Github, Building2, ShoppingBag, Users, GraduationCap, Trophy, Plane, BookOpen, Bot, Zap, CheckCircle2, Globe2, Workflow, Sparkles, ArrowRight, ShieldCheck, Database, Mail, TableProperties, ZoomIn, X, Terminal } from "lucide-react";
 
 export interface MajorProject {
   id: string;
@@ -41,8 +41,28 @@ const majorProjects: MajorProject[] = [
     caseStudyUrl: "/projects/asia-softlab",
   },
   {
+    id: "code-runner",
+    title: "2. Code Runner - Online Compiler",
+    subtitle: "Multi-Language Online Compiler & Code Editor",
+    category: "Developer Tools & EdTech",
+    image: "/projects/code_runner.png",
+    icon: Terminal,
+    description:
+      "Free browser-based online compiler and code editor built for coding interview practice, academic programming assignments (B.Tech, BCA, MCA), and instant multi-language testing.",
+    features: [
+      "Multi-language code execution supporting JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart",
+      "Browser-based Monaco Editor with syntax highlighting, toggleable autocomplete, and Ctrl/Cmd+Enter execution shortcut",
+      "Built-in Practice Problem Library (Easy, Medium, Hard) paired with a countdown Task Timer",
+      "Customizable Dark and Light editor themes with a fast, responsive coding interface",
+    ],
+    techStack: ["React.js", "JavaScript", "Monaco Editor", "Tailwind CSS", "REST APIs"],
+    liveUrl: "https://coderunner.online",
+    githubUrl:"https://github.com/Harikrishnang-cloud/Code-Runner",
+    caseStudyUrl:"/projects/code-runner",
+  },
+  {
     id: "asia-drone-store",
-    title: "2. Asia Drone Store (ADS)",
+    title: "3. Asia Drone Store (ADS)",
     subtitle: "Enterprise Drone E-Commerce Platform",
     category: "E-Commerce & Hardware",
     image: "/projects/asia-drone-store.png",
@@ -62,7 +82,7 @@ const majorProjects: MajorProject[] = [
   },
   {
     id: "employee-management-system",
-    title: "3. Employee Management System (EMS)",
+    title: "4. Employee Management System (EMS)",
     subtitle: "Internal Enterprise SaaS Application",
     category: "Enterprise Software",
     image: "/projects/employee-management-system.png",
@@ -82,7 +102,7 @@ const majorProjects: MajorProject[] = [
   },
   {
     id: "asva-academy",
-    title: "4. ASVA (Asia Softlab Virtual Academy)",
+    title: "5. ASVA (Asia Softlab Virtual Academy)",
     subtitle: "Drone E-Learning & Training Management Platform",
     category: "EdTech & E-Learning",
     image: "/projects/asva-academy.png",
@@ -101,7 +121,7 @@ const majorProjects: MajorProject[] = [
   },
   {
     id: "asia-drone-flying-club",
-    title: "5. Asia Drone Flying Club",
+    title: "6. Asia Drone Flying Club",
     subtitle: "Community & Drone Sports Platform",
     category: "Sports & Community",
     image: "/projects/asia-drone-flying-club.png",
@@ -120,7 +140,7 @@ const majorProjects: MajorProject[] = [
   },
   {
     id: "eshaare-tours",
-    title: "6. Eshaare Tours",
+    title: "7. Eshaare Tours",
     subtitle: "Travel, Hotel & Excursion Booking Platform",
     category: "Travel & Hospitality",
     clientBadge: "UAE Client Project",
@@ -141,7 +161,7 @@ const majorProjects: MajorProject[] = [
   },
   {
     id: "book-love",
-    title: "7. Book-Love",
+    title: "8. Book-Love",
     subtitle: "Full-Stack Online Bookstore & E-Commerce Platform",
     category: "E-Commerce & Web App",
     image: "/booklove.jpg",
@@ -162,7 +182,7 @@ const majorProjects: MajorProject[] = [
 // Automation Workflows for the dedicated n8n showcase
 const automationProjects = [
   {
-    title: "8. AI-Powered Content Research & Generation",
+    title: "9. AI-Powered Content Research & Generation",
     icon: Bot,
     description:
       "Automates web research by searching Google, extracting and filtering relevant content, removing duplicates, and using AI to generate structured documents from the collected information.",
@@ -175,7 +195,7 @@ const automationProjects = [
     ],
   },
   {
-    title: "9. Smart Email & Document Automation",
+    title: "10. Smart Email & Document Automation",
     icon: Mail,
     description:
       "Automates data processing using Google Sheets, conditional logic, file handling, and JavaScript to generate and send personalized emails while updating records automatically.",
@@ -188,7 +208,7 @@ const automationProjects = [
     ],
   },
   {
-    title: "10. AI-Powered Data Processing Workflow",
+    title: "11. AI-Powered Data Processing Workflow",
     icon: Workflow,
     description:
       "Processes spreadsheet records through HTTP requests and an AI agent powered by Google Gemini, applies JavaScript-based logic, and updates documents based on conditional results.",

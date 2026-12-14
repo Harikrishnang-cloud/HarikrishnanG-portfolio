@@ -309,5 +309,94 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Achieved high user satisfaction with seamless registration flows and fast mobile performance.",
       "Demonstrated specialized domain expertise in UAV technology and React.js web engineering in Kerala, India."
     ]
+  },
+  "code-runner": {
+    id: "code-runner",
+    slug: "code-runner",
+    title: "Code Runner - Online Compiler",
+    subtitle: "Multi-Language Online Compiler & Code Editor",
+    category: "Developer Tools & EdTech",
+    targetRole: "Full-Stack Developer",
+    location: "Kerala, India",
+    clientBadge: "Developer Tools Platform",
+    heroImage: "/projects/code_runner.png",
+    metaTitle: "Code Runner Case Study | Online Compiler & Code Editor - Harikrishnan G",
+    metaDescription: "Technical case study of Code Runner (coderunner.online), a free multi-language online compiler and Monaco-based code editor built by Harikrishnan G.",
+    canonicalUrl: "https://harikrishnang.vercel.app/projects/code-runner",
+    keywords: [
+      "Code Runner Online Compiler",
+      "coderunner.online",
+      "Monaco Editor React",
+      "Multi-Language Online IDE",
+      "Harikrishnan G Full Stack Developer"
+    ],
+    liveUrl: "https://coderunner.online",
+    githubUrl: "https://github.com/Harikrishnang-cloud/Code-Runner",
+    summary:
+      "A fast, browser-based online compiler and code editor built for coding interview practice, academic programming assignments (B.Tech, BCA, MCA), and instant multi-language code execution across 8 programming languages.",
+    overview:
+      "Code Runner (coderunner.online) was created to eliminate local environment setup friction for students, interviewees, and developers who need to write, test, and benchmark code immediately in the browser. It combines a VS Code-grade Monaco Editor with multi-language execution, a structured practice problem library, and a built-in countdown timer.",
+    problemStatement:
+      "Students and job seekers preparing for technical interviews or completing college lab assignments often lose time configuring local compilers and runtimes across different languages. Existing online editors frequently feel cluttered, lack structured interview practice problems, or omit built-in timing tools needed to simulate real coding assessments.",
+    myRoleAndContributions: [
+      "Architected and built the responsive frontend application using React.js, JavaScript, and Tailwind CSS.",
+      "Integrated the browser-based Monaco Editor with language-specific syntax highlighting, toggleable autocomplete, and keyboard shortcuts (Ctrl+Enter / Cmd+Enter) for rapid execution.",
+      "Connected multi-language execution workflows via REST APIs supporting JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart.",
+      "Designed a built-in Practice Problem Library categorized by Easy, Medium, and Hard difficulty levels alongside a countdown Task Timer for interview simulation.",
+      "Implemented seamless Dark and Light editor themes and SEO-friendly metadata for discoverability."
+    ],
+    technologies: {
+      frontend: ["React.js", "JavaScript (ES6+)", "Monaco Editor", "Tailwind CSS"],
+      backend: ["REST APIs", "Code Execution Runtime Integration"],
+      database: ["Browser Local Storage / Client State"],
+      devopsAndTools: ["Git", "GitHub", "SEO / Open Graph", "Production Web Hosting"]
+    },
+    keyFeatures: [
+      {
+        title: "8-Language Online Compilation & Execution",
+        description: "Write and run code directly in the browser across JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart with instant stdout/stderr output."
+      },
+      {
+        title: "Monaco Editor with IDE Shortcuts",
+        description: "Powered by the same editor engine as VS Code, featuring syntax highlighting, toggleable autocomplete, and Ctrl/Cmd+Enter run shortcuts."
+      },
+      {
+        title: "Practice Problem Library & Task Timer",
+        description: "Curated coding challenges organized by Easy, Medium, and Hard difficulty with an integrated countdown timer for timed interview prep."
+      },
+      {
+        title: "Dark & Light Theme Support",
+        description: "Instant switching between Dark and Light editor and UI themes tailored for comfortable long-duration coding sessions."
+      }
+    ],
+    architectureDecisions: [
+      {
+        title: "Monaco Editor for Native IDE Feel",
+        reason: "Chosen over basic textareas or lightweight editors to provide familiar VS Code keybindings, indentation, and syntax highlighting directly in the browser."
+      },
+      {
+        title: "Decoupled REST API Execution Layer",
+        reason: "Separated the UI editor state from the remote code execution pipeline so new languages can be added without modifying core editor components."
+      },
+      {
+        title: "Zero-Friction Client-First UX",
+        reason: "Removed mandatory login walls so students and candidates can open the site and execute code immediately."
+      }
+    ],
+    challengesAndSolutions: [
+      {
+        challenge: "Managing editor state, boilerplate templates, and language modes cleanly when switching between 8 different programming languages.",
+        solution: "Structured a centralized language configuration map storing Monaco language identifiers, default starter snippets, and execution identifiers for each runtime."
+      },
+      {
+        challenge: "Keeping the workspace uncluttered on smaller screens while showing editor, output console, problem statement, and timer together.",
+        solution: "Designed a clean split-pane responsive layout with collapsible problem panels and keyboard-driven execution shortcuts."
+      }
+    ],
+    resultsAndImpact: [
+      "Live production platform at coderunner.online supporting 8 programming languages with zero local setup.",
+      "Designed specifically to serve B.Tech, BCA, MCA students and coding interview candidates with built-in problems and timing.",
+      "Demonstrates strong frontend engineering with Monaco Editor integration, responsive UI design, and API orchestration."
+    ]
   }
 };

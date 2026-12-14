@@ -105,6 +105,28 @@ const caseStudiesData = [
       "Designed clean, mobile-first travel landing pages tailored for UAE excursions, flight inquiries, and desert safari bookings."
     ],
     techStack: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "REST APIs", "EmailJS"]
+  },
+  {
+    slug: "code-runner",
+    title: "Code Runner - Online Compiler",
+    subtitle: "Multi-Language Online Compiler & Code Editor",
+    category: "Developer Tools & EdTech",
+    targetRole: "Full-Stack Developer",
+    location: "Kerala, India",
+    metaTitle: "Code Runner Case Study | Online Compiler & Code Editor - Harikrishnan G",
+    metaDescription: "Technical case study of Code Runner (coderunner.online), a free multi-language online compiler and Monaco-based code editor built by Harikrishnan G.",
+    canonicalUrl: "https://harikrishnang.vercel.app/projects/code-runner",
+    liveUrl: "https://coderunner.online",
+    githubUrl: "https://github.com/Harikrishnang-cloud/Code-Runner",
+    overview: "Code Runner (coderunner.online) was created to eliminate local environment setup friction for students, interviewees, and developers who need to write, test, and benchmark code immediately in the browser across 8 programming languages.",
+    problemStatement: "Students and job seekers preparing for technical interviews or completing college lab assignments often lose time configuring local compilers and runtimes across different languages. Existing online editors frequently feel cluttered or lack structured practice problems and built-in timing tools.",
+    contributions: [
+      "Architected and built the responsive frontend application using React.js, JavaScript, and Tailwind CSS.",
+      "Integrated the browser-based Monaco Editor with syntax highlighting, toggleable autocomplete, and Ctrl/Cmd+Enter execution shortcuts.",
+      "Connected multi-language execution workflows via REST APIs supporting JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart.",
+      "Designed a built-in Practice Problem Library (Easy, Medium, Hard) alongside a countdown Task Timer and Dark/Light themes."
+    ],
+    techStack: ["React.js", "JavaScript", "Monaco Editor", "Tailwind CSS", "REST APIs"]
   }
 ];
 

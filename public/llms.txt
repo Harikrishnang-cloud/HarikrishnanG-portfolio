@@ -43,6 +43,9 @@ Harikrishnan G is a Software Engineer and Full-Stack Developer specializing in b
 - Asia Softlab Pvt. Ltd.: Corporate drone technology and service platform showcasing commercial aerial surveying, mapping, and DGCA pilot training registration. Stack: React.js, Tailwind CSS, Plesk.
   - Live: https://asiasoftlab.in
   - Case Study: https://harikrishnang.vercel.app/projects/asia-softlab
+- Code Runner - Online Compiler: Free browser-based multi-language online compiler and Monaco code editor supporting 8 programming languages, practice problems, and countdown timer. Stack: React.js, JavaScript, Monaco Editor, Tailwind CSS, REST APIs.
+  - Live: https://coderunner.online
+  - Case Study: https://harikrishnang.vercel.app/projects/code-runner
 - Book-Love: Full-Stack Online Bookstore & E-Commerce Platform with Razorpay, Google OAuth (Passport.js), coupon engine, and Cloudinary media storage. Stack: React.js, Node.js, Express.js, MongoDB.
 - AI Automation Workflows: n8n pipelines integrated with Gemini LLM, Google Docs, Gmail, and HTTP Webhooks.
 

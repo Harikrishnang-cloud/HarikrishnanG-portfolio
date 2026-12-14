@@ -59,6 +59,11 @@ const Footer = () => {
       href: "/projects/eshaare-tours-dubai",
       tag: "Next.js Travel Platform",
     },
+    {
+      name: "Code Runner - Online Compiler",
+      href: "/projects/code-runner",
+      tag: "React.js Online IDE",
+    },
 
   ];
 
