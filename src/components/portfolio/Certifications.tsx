@@ -14,6 +14,16 @@ export interface CertificateItem {
 
 const certificates: CertificateItem[] = [
   {
+    id: "cert-7",
+    title: "Google AI Educator Series",
+    authority: "Google for Education",
+    date: "December 16, 2026",
+    image: "/certificates/Google_By_Educator.png",
+    link: "https://edu.google.accredible.com/d3128905-0af1-4285-b932-6e5cdac13eaf",
+    shortDescription:
+      "Certificate of attendance for completing 3 hours of the Google AI Educator Series for India (Gemini for Education). Credential ID: 204198922.",
+  },
+  {
     id: "cert-6",
     title: "Certificate of Participation",
     authority: "Google Developer Groups Cloud Kochi",
@@ -122,7 +132,7 @@ const Certifications = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto"
         >
           {certificates.map((cert) => (
             <motion.div
