@@ -7,8 +7,8 @@ const skillCategories = [
     color: "from-blue-500 to-cyan-500",
   },
   {
-    title: "Frontend",
-    skills: ["React.js", "Next.js", "Redux Toolkit", "Zustand", "Tailwind CSS", "HTML/CSS"],
+    title: "Frontend & Mobile",
+    skills: ["React.js", "Next.js", "React Native", "Redux Toolkit", "Zustand", "Tailwind CSS", "HTML/CSS"],
     color: "from-purple-500 to-pink-500",
   },
   {

@@ -21,7 +21,7 @@ Harikrishnan G is a Software Engineer and Full-Stack Developer specializing in b
 
 ## Core Skills
 - Languages: JavaScript (ES6+), TypeScript, C, C++, Java, HTML5, CSS3
-- Frontend: React.js, Next.js, Redux Toolkit, Zustand, Tailwind CSS, Framer Motion
+- Frontend & Mobile: React.js, Next.js, React Native, Redux Toolkit, Zustand, Tailwind CSS, Framer Motion
 - Backend: Node.js, Express.js, NestJS, RESTful APIs, JWT Authentication, OAuth 2.0, Passport.js
 - Databases: MongoDB, PostgreSQL, SQL, Redis, Firebase, Cloudinary
 - Cloud & DevOps: Docker, AWS (EC2, S3, Lambda, Load Balancer), Nginx, Linux, CI/CD, GitHub Actions, Vercel
