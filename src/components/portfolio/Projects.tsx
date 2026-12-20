@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Building2, ShoppingBag, Users, GraduationCap, Trophy, Plane, BookOpen, Bot, Zap, CheckCircle2, Globe2, Workflow, Sparkles, ArrowRight, ShieldCheck, Database, Mail, TableProperties, ZoomIn, X, Terminal } from "lucide-react";
+import { ExternalLink, Github, Building2, ShoppingBag, Users, GraduationCap, Trophy, Plane, BookOpen, Bot, Zap, CheckCircle2, Globe2, Workflow, Sparkles, ArrowRight, ShieldCheck, Database, Mail, TableProperties, ZoomIn, X, Terminal, Smartphone } from "lucide-react";
 
 export interface MajorProject {
   id: string;
@@ -176,6 +176,42 @@ const majorProjects: MajorProject[] = [
     ],
     techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Passport.js", "Razorpay", "Cloudinary", "Tailwind CSS"],
     githubUrl: "https://github.com/Harikrishnang-cloud",
+  },
+];
+
+const mobileApps = [
+  {
+    id: "wave-home-stays",
+    title: "Wave Home Stays",
+    subtitle: "Mobile-First Room Booking & Property Operations App",
+    category: "Hospitality & Booking",
+    image: "/projects/wave-home-stays.png",
+    description:
+      "Mobile-first room booking and homestay operations application built to manage room inventory, real-time availability, daily check-ins, housekeeping status, and instant guest bookings from any smartphone.",
+    features: [
+      "Live room status dashboard tracking Total Rooms, Available, Booked, Cleaning, and Checked-In counts",
+      "Daily Operations tracker with date-by-date navigation and instant check-in / booking summaries",
+      "Thumb-friendly bottom action bar for adding rooms and creating new bookings on the go",
+      "Real-time cloud sync powered by Firebase with instant status updates and alert notifications",
+    ],
+    techStack: ["React.js", "Firebase", "Tailwind CSS", "Mobile-First UI", "Vercel"],
+    liveUrl: "https://wavehomestays.vercel.app/",
+  },
+  {
+    id: "taskflow",
+    title: "TaskFlow",
+    subtitle: "Complete Mobile Task Management Application",
+    category: "Productivity & Mobile App",
+    image: "/projects/taskflow.jpg",
+    description:
+      "Complete mobile task management and productivity application built with React Native and Firebase to help users organize daily activities, track progress, and maintain structured routines.",
+    features: [
+      "User Authentication & Profile management with secure Firebase Authentication",
+      "Full Task CRUD, categories, scheduling, status tracking, and priority/favourite tasks",
+      "Productivity Dashboard tracking total, completed, pending tasks, and completion percentage",
+      "Calendar integration, task reminders via Firebase notifications, and theme customization",
+    ],
+    techStack: ["React Native", "Firebase", "Firebase Auth", "Cloud Firestore", "Push Notifications"],
   },
 ];
 
@@ -445,6 +481,155 @@ const Projects = () => {
             );
           })}
         </div>
+
+        {/* Dedicated Section: Mobile Apps */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-20 max-w-6xl mx-auto"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div className="flex items-start gap-4">
+              <div className="p-3.5 rounded-2xl bg-primary/10 text-primary shrink-0">
+                <Smartphone className="w-7 h-7" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                    Mobile Experience
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-muted text-foreground/80 text-xs font-medium">
+                    Mobile Apps
+                  </span>
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+                  Mobile-First Applications
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
+                  Purpose-built mobile interfaces designed for thumb-friendly navigation, real-time operations, and fast on-the-go workflows.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {mobileApps.map((app) => (
+              <motion.div
+                key={app.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-col items-center group/phone"
+              >
+                {/* Compact Mobile Device Frame Mockup */}
+                <div className="relative w-full max-w-[270px] rounded-[2.0rem] border-[3px] border-foreground/90 bg-foreground/90 shadow-xl group-hover/phone:shadow-2xl group-hover/phone:border-primary/80 transition-all duration-300 overflow-hidden">
+                  {/* Top Phone Notch / Status Bar */}
+                  <div className="bg-background pt-2 pb-1.5 px-4 flex items-center justify-between border-b border-border/40">
+                    <span className="text-[10px] font-semibold text-foreground/70">9:41</span>
+                    <div className="w-16 h-3.5 bg-foreground/90 rounded-full" />
+                    <div className="w-2.5 h-2 rounded-sm bg-foreground/70" />
+                  </div>
+
+                  {/* Mobile Screen Content + Hover Details Overlay */}
+                  <div className="relative aspect-[9/16] w-full overflow-hidden bg-background">
+                    <img
+                      src={app.image}
+                      alt={`${app.title} - ${app.subtitle}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top group-hover/phone:scale-105 transition-transform duration-500"
+                    />
+
+                    {/* Full App Details Reveal on Hover */}
+                    <div className="absolute inset-0 bg-background/95 backdrop-blur-md opacity-0 translate-y-2 group-hover/phone:opacity-100 group-hover/phone:translate-y-0 transition-all duration-300 p-4 flex flex-col justify-between overflow-y-auto">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
+                            <Smartphone className="w-2.5 h-2.5" />
+                            Mobile App
+                          </span>
+                          <span className="px-2 py-0.5 text-[10px] font-medium rounded-full bg-muted text-foreground/80 border border-border">
+                            {app.category}
+                          </span>
+                        </div>
+
+                        <h4 className="text-base font-bold text-foreground leading-tight">
+                          {app.title}
+                        </h4>
+                        <p className="text-[11px] font-medium text-primary mb-2">
+                          {app.subtitle}
+                        </p>
+
+                        <p className="text-[11px] text-muted-foreground leading-relaxed mb-3">
+                          {app.description}
+                        </p>
+
+                        <div className="space-y-1.5 mb-3">
+                          {app.features.map((feature, fIdx) => (
+                            <div key={fIdx} className="flex items-start gap-1.5 text-[10px] text-foreground/85 leading-snug">
+                              <CheckCircle2 className="w-3 h-3 text-primary shrink-0 mt-0.5" />
+                              <span>{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap gap-1 mb-3">
+                          {app.techStack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-muted text-foreground/90 border border-border/60"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-2 border-t border-border/60 shrink-0">
+                        {app.liveUrl && (
+                          <a
+                            href={app.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                          >
+                            <span>Live App</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        <button
+                          onClick={() => setSelectedImage({ src: app.image, title: app.title, liveUrl: app.liveUrl })}
+                          className={`${app.liveUrl ? "" : "flex-1 "}inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-lg bg-muted hover:bg-muted/80 text-foreground transition-colors border border-border`}
+                        >
+                          <ZoomIn className="w-3 h-3 text-primary" />
+                          <span>Preview</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Home Indicator */}
+                  <div className="bg-background py-1.5 flex justify-center border-t border-border/30">
+                    <div className="w-20 h-1 rounded-full bg-foreground/30" />
+                  </div>
+                </div>
+
+                {/* Compact Label Under Phone */}
+                <div className="mt-3 text-center">
+                  <h4 className="text-sm font-bold text-foreground group-hover/phone:text-primary transition-colors">
+                    {app.title}
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    {app.category}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Dedicated Section: n8n Automation & AI Workflows */}
         <motion.div
