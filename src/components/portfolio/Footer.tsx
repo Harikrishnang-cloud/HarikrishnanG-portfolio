@@ -203,20 +203,20 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-border/70">
 
           {/* Column 1: Animated Vertical Social Icons + Identity, Bio & Geographic Entity Signals */}
-          <div className="lg:col-span-5 flex flex-col sm:flex-row items-start gap-5">
+          <div className="lg:col-span-5 flex flex-row items-start gap-3.5 sm:gap-5">
             {/* Dual-Column Vertical Scrolling Social Icons (Up & Down) */}
             <div
-              className="group/marquee relative flex gap-2.5 py-1 px-0.5 h-[210px] shrink-0 overflow-hidden select-none"
+              className="group/marquee relative flex gap-2 sm:gap-2.5 py-1 px-0.5 h-[200px] sm:h-[210px] shrink-0 overflow-hidden select-none"
               style={{
                 maskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
                 WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
               }}
             >
               {/* Left Column: Scrolls Upwards */}
-              <div className="w-12 overflow-hidden">
+              <div className="w-10 sm:w-12 overflow-hidden">
                 <div className="flex flex-col animate-marquee-up group-hover/marquee:[animation-play-state:paused]">
                   {[0, 1].map((dupIdx) => (
-                    <div key={dupIdx} className="flex flex-col gap-2.5 pb-2.5">
+                    <div key={dupIdx} className="flex flex-col gap-2 sm:gap-2.5 pb-2 sm:pb-2.5">
                       {leftColumnIcons.map(({ icon: Icon, href, label, iconColor, hoverClass }) => (
                         <a
                           key={`${dupIdx}-${label}`}
@@ -225,9 +225,9 @@ const Footer = () => {
                           rel="noopener noreferrer"
                           aria-label={label}
                           title={label}
-                          className={`w-12 h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
+                          className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
                         >
-                          <Icon className="w-5 h-5" />
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </a>
                       ))}
                     </div>
@@ -236,10 +236,10 @@ const Footer = () => {
               </div>
 
               {/* Right Column: Scrolls Downwards */}
-              <div className="w-12 overflow-hidden">
+              <div className="w-10 sm:w-12 overflow-hidden">
                 <div className="flex flex-col animate-marquee-down group-hover/marquee:[animation-play-state:paused]">
                   {[0, 1].map((dupIdx) => (
-                    <div key={dupIdx} className="flex flex-col gap-2.5 pb-2.5">
+                    <div key={dupIdx} className="flex flex-col gap-2 sm:gap-2.5 pb-2 sm:pb-2.5">
                       {rightColumnIcons.map(({ icon: Icon, href, label, iconColor, hoverClass }) => (
                         <a
                           key={`${dupIdx}-${label}`}
@@ -248,9 +248,9 @@ const Footer = () => {
                           rel="noopener noreferrer"
                           aria-label={label}
                           title={label}
-                          className={`w-12 h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
+                          className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
                         >
-                          <Icon className="w-5 h-5" />
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </a>
                       ))}
                     </div>
@@ -260,21 +260,21 @@ const Footer = () => {
             </div>
 
             {/* Identity & Bio */}
-            <div className="space-y-3 flex-1 min-w-0">
-              <Link to="/" className="inline-block text-2xl font-bold text-foreground tracking-tight hover:opacity-90 transition-opacity">
+            <div className="space-y-2.5 sm:space-y-3 flex-1 min-w-0">
+              <Link to="/" className="inline-block text-xl sm:text-2xl font-bold text-foreground tracking-tight hover:opacity-90 transition-opacity">
                 HARIKRISHNAN G<span className="text-primary">.</span>
               </Link>
 
-              <p className="text-xs uppercase tracking-wider font-semibold text-primary">
+              <p className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-primary">
                 Software Engineer · AI Engineer · Full-Stack Developer
               </p>
 
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Software Engineer and Full-Stack Developer based in Kerala, India. Specializing in high-performance React.js, Next.js, and MERN stack applications, enterprise SaaS solutions, and intelligent AI automation workflows.
               </p>
 
-              <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1">
-                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+              <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm text-muted-foreground pt-1">
+                <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5 sm:mt-0" />
                 <span>Kollam &amp; Thiruvananthapuram, Kerala, India</span>
               </div>
             </div>
@@ -360,19 +360,20 @@ const Footer = () => {
 
               <div>
                 <span className="text-[12px] text-muted-foreground block">Phone</span>
-                <a
-                  href="tel:+917907389098"
-                  className="text-foreground hover:text-primary hover:underline transition-colors font-medium"
-                >
-                  +91 7907389098
-                </a>
-
-                <a
-                  href="tel:+919745860278"
-                  className="text-foreground hover:text-primary hover:underline transition-colors font-medium"
-                >
-                  +91 9745860278
-                </a>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <a
+                    href="tel:+917907389098"
+                    className="text-foreground hover:text-primary hover:underline transition-colors font-medium"
+                  >
+                    +91 7907389098
+                  </a>
+                  <a
+                    href="tel:+919745860278"
+                    className="text-foreground hover:text-primary hover:underline transition-colors font-medium"
+                  >
+                    +91 9745860278
+                  </a>
+                </div>
               </div>
             </div>
 
