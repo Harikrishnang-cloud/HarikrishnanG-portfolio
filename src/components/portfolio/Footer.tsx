@@ -1,9 +1,73 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Github, Linkedin, Code2, Twitter, Instagram, MapPin, Mail, Phone, Youtube,
+  Github, Linkedin, Code2, MapPin, Phone,
   FileText, ExternalLink, Bot, Sparkles,
 } from "lucide-react";
+
+const XIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const InstagramIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stopColor="#fdf497" />
+        <stop offset="5%" stopColor="#fdf497" />
+        <stop offset="45%" stopColor="#fd5949" />
+        <stop offset="60%" stopColor="#d6249f" />
+        <stop offset="90%" stopColor="#285AEB" />
+      </radialGradient>
+    </defs>
+    <rect width="24" height="24" rx="6" fill="url(#ig-grad)" />
+    <rect x="5" y="5" width="14" height="14" rx="4" stroke="#FFFFFF" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="3.3" stroke="#FFFFFF" strokeWidth="1.8" />
+    <circle cx="16.3" cy="7.7" r="1" fill="#FFFFFF" />
+  </svg>
+);
+
+const GmailIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path fill="#4285F4" d="M2 6.5V19a1.5 1.5 0 0 0 1.5 1.5H6V11.2L2 8.2V6.5Z" />
+    <path fill="#34A853" d="M22 6.5V19a1.5 1.5 0 0 1-1.5 1.5H18V11.2l4-3V6.5Z" />
+    <path fill="#FBBC05" d="M18 11.2V5.5l2.2-1.65A1.5 1.5 0 0 1 22 5.05v3.15l-4 3Z" />
+    <path fill="#EA4335" d="M6 11.2V5.5L12 10l6-4.5v5.7L12 15.7 6 11.2Z" />
+    <path fill="#C5221F" d="M2 5.05a1.5 1.5 0 0 1 1.8-1.2L6 5.5v5.7l-4-3V5.05Z" />
+  </svg>
+);
+
+const YouTubeIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      fill="#FF0000"
+      d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814Z"
+    />
+    <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+  </svg>
+);
 
 const WhatsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg
@@ -69,6 +133,68 @@ const Footer = () => {
 
   
 
+  const leftColumnIcons = [
+    {
+      icon: Github,
+      href: "https://github.com/Harikrishnang-cloud",
+      label: "Harikrishnan G on GitHub",
+      iconColor: "text-foreground",
+      hoverClass: "hover:border-foreground/50 hover:bg-foreground hover:text-background",
+    },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/harikrishnan-g-1315721b7/",
+      label: "Harikrishnan G on LinkedIn",
+      iconColor: "text-[#0A66C2]",
+      hoverClass: "hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white",
+    },
+    {
+      icon: Code2,
+      href: "https://leetcode.com/u/HK_INTERNATIONAL/",
+      label: "Harikrishnan G on LeetCode",
+      iconColor: "text-[#FFA116]",
+      hoverClass: "hover:border-[#FFA116] hover:bg-[#FFA116] hover:text-white",
+    },
+    {
+      icon: XIcon,
+      href: "https://x.com/HKINTERNATION22",
+      label: "Harikrishnan G on X (Twitter)",
+      iconColor: "text-foreground",
+      hoverClass: "hover:border-foreground hover:bg-foreground hover:text-background",
+    },
+  ];
+
+  const rightColumnIcons = [
+    {
+      icon: InstagramIcon,
+      href: "https://www.instagram.com/_harikrishnan_01/",
+      label: "Harikrishnan G on Instagram",
+      iconColor: "text-[#E4405F]",
+      hoverClass: "hover:border-[#E4405F] hover:bg-[#E4405F]/15",
+    },
+    {
+      icon: YouTubeIcon,
+      href: "https://www.youtube.com/@learn_with_har1",
+      label: "Harikrishnan G on YouTube",
+      iconColor: "text-[#FF0000]",
+      hoverClass: "hover:border-[#FF0000] hover:bg-[#FF0000]/15",
+    },
+    {
+      icon: WhatsAppIcon,
+      href: "https://wa.me/919745860278",
+      label: "Harikrishnan G on WhatsApp",
+      iconColor: "text-[#25D366]",
+      hoverClass: "hover:border-[#25D366] hover:bg-[#25D366]/15",
+    },
+    {
+      icon: GmailIcon,
+      href: "mailto:harikrishnangmonkuttan@gmail.com",
+      label: "Email Harikrishnan G",
+      iconColor: "text-[#EA4335]",
+      hoverClass: "hover:border-[#EA4335] hover:bg-[#EA4335]/15",
+    },
+  ];
+
   return (
     <footer className="w-full pt-16 pb-12 bg-muted/40 border-t border-border relative overflow-hidden" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer Information &amp; Navigation</h2>
@@ -76,26 +202,82 @@ const Footer = () => {
         {/* Main 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-border/70">
 
-          {/* Column 1: Identity, Bio & Geographic Entity Signals (GEO & AEO) */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-block text-2xl font-bold text-foreground tracking-tight hover:opacity-90 transition-opacity">
-              HARIKRISHNAN G<span className="text-primary">.</span>
-            </Link>
+          {/* Column 1: Animated Vertical Social Icons + Identity, Bio & Geographic Entity Signals */}
+          <div className="lg:col-span-5 flex flex-col sm:flex-row items-start gap-5">
+            {/* Dual-Column Vertical Scrolling Social Icons (Up & Down) */}
+            <div
+              className="group/marquee relative flex gap-2.5 py-1 px-0.5 h-[210px] shrink-0 overflow-hidden select-none"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
+              }}
+            >
+              {/* Left Column: Scrolls Upwards */}
+              <div className="w-12 overflow-hidden">
+                <div className="flex flex-col animate-marquee-up group-hover/marquee:[animation-play-state:paused]">
+                  {[0, 1].map((dupIdx) => (
+                    <div key={dupIdx} className="flex flex-col gap-2.5 pb-2.5">
+                      {leftColumnIcons.map(({ icon: Icon, href, label, iconColor, hoverClass }) => (
+                        <a
+                          key={`${dupIdx}-${label}`}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={label}
+                          title={label}
+                          className={`w-12 h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-            <p className="text-xs uppercase tracking-wider font-semibold text-primary">
-              Software Engineer · AI Engineer · Full-Stack Developer
-            </p>
-
-            <p className="text-sm text-muted-foreground leading-relaxed pr-2">
-              Software Engineer and Full-Stack Developer based in Kerala, India. Specializing in high-performance React.js, Next.js, and MERN stack applications, enterprise SaaS solutions, and intelligent AI automation workflows.
-            </p>
-
-            <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1">
-              <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Kollam &amp; Thiruvananthapuram, Kerala, India</span>
+              {/* Right Column: Scrolls Downwards */}
+              <div className="w-12 overflow-hidden">
+                <div className="flex flex-col animate-marquee-down group-hover/marquee:[animation-play-state:paused]">
+                  {[0, 1].map((dupIdx) => (
+                    <div key={dupIdx} className="flex flex-col gap-2.5 pb-2.5">
+                      {rightColumnIcons.map(({ icon: Icon, href, label, iconColor, hoverClass }) => (
+                        <a
+                          key={`${dupIdx}-${label}`}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={label}
+                          title={label}
+                          className={`w-12 h-12 rounded-xl bg-card border border-border/80 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 ${iconColor} ${hoverClass}`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            
+            {/* Identity & Bio */}
+            <div className="space-y-3 flex-1 min-w-0">
+              <Link to="/" className="inline-block text-2xl font-bold text-foreground tracking-tight hover:opacity-90 transition-opacity">
+                HARIKRISHNAN G<span className="text-primary">.</span>
+              </Link>
+
+              <p className="text-xs uppercase tracking-wider font-semibold text-primary">
+                Software Engineer · AI Engineer · Full-Stack Developer
+              </p>
+
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Software Engineer and Full-Stack Developer based in Kerala, India. Specializing in high-performance React.js, Next.js, and MERN stack applications, enterprise SaaS solutions, and intelligent AI automation workflows.
+              </p>
+
+              <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1">
+                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>Kollam &amp; Thiruvananthapuram, Kerala, India</span>
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Navigation & Internal Linking (SEO) */}
@@ -127,7 +309,7 @@ const Footer = () => {
           </div>
 
           {/* Column 3: Featured Project Case Studies (SEO & Search Intent) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <p className="text-xs font-bold uppercase tracking-wider text-foreground">
               Technical Case Studies
             </p>
@@ -232,7 +414,10 @@ const Footer = () => {
         {/* Bottom Bar: Copyright & Engineering Badges */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p className="text-center sm:text-left">
-            &copy; {currentYear} <span className="text-foreground font-semibold">Harikrishnan G ❤️</span>All rights reserved.
+            &copy; {currentYear} <span className="text-foreground font-semibold">Harikrishnan G ❤️</span> All rights reserved.
+          </p>
+          <p className="text-center">
+            Thank you, Visit Again.
           </p>
 
           <p className="text-center sm:text-right flex items-center gap-1.5">
