@@ -98,13 +98,13 @@ const certificationLogos: CertificationLogo[] = [
     id: "google-ai",
     name: "Google AI / Gemini",
     logoSrc: "/certificates/logos/google-ai.png",
-    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+    sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
   },
   {
     id: "google-cloud-community",
     name: "Google Cloud Community",
     logoSrc: "/certificates/logos/google-cloud.png",
-    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+    sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
   },
   {
     id: "aws",
@@ -120,13 +120,13 @@ const certificationLogos: CertificationLogo[] = [
     id: "hackerrank",
     name: "HackerRank",
     logoSrc: "/certificates/logos/hackerrank.png",
-    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+    sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
   },
   {
     id: "leetcode",
     name: "LeetCode",
     logoSrc: "/certificates/logos/leetcode.png",
-    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+    sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
   },
   {
     id: "jain",
@@ -137,7 +137,7 @@ const certificationLogos: CertificationLogo[] = [
     id: "kerala-university",
     name: "University of Kerala",
     logoSrc: "/certificates/logos/kerala-university.png",
-    sizeClass: "w-12 h-12 sm:w-14 sm:h-14",
+    sizeClass: "w-10 h-10 sm:w-14 sm:h-14",
     showName: true,
   },
 ];
@@ -195,18 +195,18 @@ const Certifications = () => {
             WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
           }}
         >
-          <div className="flex w-max -my-5 sm:-my-6 animate-marquee-left">
+          <div className="flex w-max -my-4 sm:-my-6 animate-marquee-left">
             {[0, 1].map((dupIdx) => (
-              <div key={dupIdx} className="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14">
+              <div key={dupIdx} className="flex items-center gap-6 sm:gap-14 pr-6 sm:pr-14">
                 {certificationLogos.map((item) => (
                   <div
                     key={`${dupIdx}-${item.id}`}
                     title={item.name}
-                    className="flex items-center justify-center gap-2.5 shrink-0 transition-transform duration-300 hover:scale-110"
+                    className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 transition-transform duration-300 hover:scale-110"
                   >
                     <div
                       className={`flex items-center justify-center shrink-0 ${
-                        item.sizeClass ?? "w-30 h-30 sm:w-24 sm:h-24"
+                        item.sizeClass ?? "w-24 h-24 sm:w-28 sm:h-28"
                       }`}
                     >
                       <img
@@ -220,7 +220,7 @@ const Certifications = () => {
                       />
                     </div>
                     {item.showName && (
-                      <span className="text-base sm:text-lg font-semibold text-foreground whitespace-nowrap">
+                      <span className="text-sm sm:text-lg font-semibold text-foreground whitespace-nowrap">
                         {item.name}
                       </span>
                     )}
