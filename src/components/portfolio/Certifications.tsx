@@ -80,6 +80,68 @@ const certificates: CertificateItem[] = [
   },
 ];
 
+export interface CertificationLogo {
+  id: string;
+  name: string;
+  logoSrc: string;
+  sizeClass?: string;
+  showName?: boolean;
+}
+
+const certificationLogos: CertificationLogo[] = [
+  {
+    id: "google",
+    name: "Google",
+    logoSrc: "/certificates/logos/google.png",
+  },
+  {
+    id: "google-ai",
+    name: "Google AI / Gemini",
+    logoSrc: "/certificates/logos/google-ai.png",
+    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+  },
+  {
+    id: "google-cloud-community",
+    name: "Google Cloud Community",
+    logoSrc: "/certificates/logos/google-cloud.png",
+    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+  },
+  {
+    id: "aws",
+    name: "Amazon Web Services",
+    logoSrc: "/certificates/logos/aws.png",
+  },
+  {
+    id: "udemy",
+    name: "Udemy",
+    logoSrc: "/certificates/logos/udemy.png",
+  },
+  {
+    id: "hackerrank",
+    name: "HackerRank",
+    logoSrc: "/certificates/logos/hackerrank.png",
+    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+  },
+  {
+    id: "leetcode",
+    name: "LeetCode",
+    logoSrc: "/certificates/logos/leetcode.png",
+    sizeClass: "w-44 h-36 sm:w-56 sm:h-44",
+  },
+  {
+    id: "jain",
+    name: "JAIN University",
+    logoSrc: "/certificates/logos/jain-university.png",
+  },
+  {
+    id: "kerala-university",
+    name: "University of Kerala",
+    logoSrc: "/certificates/logos/kerala-university.png",
+    sizeClass: "w-12 h-12 sm:w-14 sm:h-14",
+    showName: true,
+  },
+];
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -105,7 +167,7 @@ const Certifications = () => {
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
 
   return (
-    <section className="py-20 bg-transparent relative" id="certifications">
+    <section className="py-5 bg-transparent relative" id="certifications">
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -113,7 +175,7 @@ const Certifications = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-4"
         >
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
             Licenses & Credentials
@@ -125,6 +187,49 @@ const Certifications = () => {
             Verified certifications, technical workshops, and credentials validating my technical expertise
           </p>
         </motion.div>
+        {/* Certification Authority Logos Marquee (Right to Left) */}
+        <div
+          className="relative max-w-7xl mx-auto mb-5 overflow-hidden select-none"
+          style={{
+            maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+          }}
+        >
+          <div className="flex w-max -my-5 sm:-my-6 animate-marquee-left">
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14">
+                {certificationLogos.map((item) => (
+                  <div
+                    key={`${dupIdx}-${item.id}`}
+                    title={item.name}
+                    className="flex items-center justify-center gap-2.5 shrink-0 transition-transform duration-300 hover:scale-110"
+                  >
+                    <div
+                      className={`flex items-center justify-center shrink-0 ${
+                        item.sizeClass ?? "w-30 h-30 sm:w-24 sm:h-24"
+                      }`}
+                    >
+                      <img
+                        src={item.logoSrc}
+                        alt={item.name}
+                        width={120}
+                        height={120}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    {item.showName && (
+                      <span className="text-base sm:text-lg font-semibold text-foreground whitespace-nowrap">
+                        {item.name}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Certifications Grid */}
         <motion.div
@@ -163,7 +268,7 @@ const Certifications = () => {
 
                 {/* Date Badge */}
                 <div className="absolute top-3 right-3 flex items-center gap-1.5 text-[11px] font-medium text-foreground bg-background/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-border shadow-sm">
-                  
+
                   <span>{cert.date}</span>
                 </div>
               </div>

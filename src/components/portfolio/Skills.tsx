@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const skillCategories = [
   {
     title: "Languages",
-    skills: ["JavaScript", "TypeScript", "C", "C++", "Java"],
+    skills: ["JavaScript", "TypeScript", "C", "C++", "Java","Python"],
     color: "from-blue-500 to-cyan-500",
   },
   {
@@ -18,7 +18,7 @@ const skillCategories = [
   },
   {
     title: "Database",
-    skills: ["MongoDB", "PostgreSQL", "SQL", "Firebase", "Redis"],
+    skills: ["MongoDB","Mongoose","DataBase indexing", "PostgreSQL", "SQL", "Firebase", "Redis"],
     color: "from-orange-500 to-amber-500",
   },
   {
@@ -28,22 +28,22 @@ const skillCategories = [
   },
   {
     title: "Tools",
-    skills: ["Git", "GitHub", "Postman", "Figma"],
+    skills: ["Git", "GitHub", "Postman", "Figma","npm","ESlint"],
     color: "from-indigo-500 to-violet-500",
   },
   {
     title: "AI & Automation",
-    skills: ["n8n", "AI Agents", "RAG", "Gemini API"],
+    skills: ["n8n", "AI Agents", "RAG", "Gemini API","LLM Integration"],
     color: "from-yellow-500 to-amber-500",
   },
   {
     title: "Testing",
-    skills: ["Playwright"],
+    skills: ["Playwright","React Testing Library"],
     color: "from-blue-500 to-cyan-500",
   },
   {
     title: "API Integration",
-    skills: ["Payment Gateways", "Email APIs", "Notification APIs"],
+    skills: ["Razorpay", "Stripe","Paypal", "Nodemailer", "Webhooks", "Third-party APIs"],
     color: "from-purple-500 to-pink-500",
   }
 ];
@@ -150,7 +150,7 @@ const Skills = () => {
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-4xl font-bold text-primary">100+</span>
+                <span className="text-4xl font-bold text-primary">500+</span>
                 <span className="text-muted-foreground">
                   Problems<br />Solved
                 </span>

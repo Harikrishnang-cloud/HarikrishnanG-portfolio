@@ -31,11 +31,10 @@ const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
             ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm"
             : "bg-transparent"
-        }`}
+          }`}
       >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-16 md:h-20">
@@ -65,10 +64,10 @@ const Navbar = () => {
 
             {/* CTA Button */}
             <div className="hidden md:block">
-              <a 
-                href="/Harikrishnan_G_Resume.pdf" 
-                download="Harikrishnan_G_Resume.pdf" 
-                target="_blank" 
+              <a
+                href="/Harikrishnan_G_Resume.pdf"
+                download="Harikrishnan_G_Resume.pdf"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button size="sm" className="gap-2">
@@ -123,10 +122,10 @@ const Navbar = () => {
                     {link.name}
                   </motion.a>
                 ))}
-                <a 
-                  href="/Harikrishnan_G_Resume.pdf" 
-                  download="Harikrishnan_G_Resume.pdf" 
-                  target="_blank" 
+                <a
+                  href="/Harikrishnan_G_Resume.pdf"
+                  download="Harikrishnan_G_Resume.pdf"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="w-full"
                 >
