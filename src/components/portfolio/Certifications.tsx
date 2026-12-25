@@ -14,6 +14,16 @@ export interface CertificateItem {
 
 const certificates: CertificateItem[] = [
   {
+    id: "cert-8",
+    title: "Claude 101",
+    authority: "Claude Academy",
+    date: "December 25, 2026",
+    image: "/certificates/claude-101.png",
+    link: "https://academy.claude.com/verify/d019917aae7c7dc4764f627649aa7fe7",
+    shortDescription:
+      "Course completion badge for completing Claude 101 from Claude Academy.",
+  },
+  {
     id: "cert-7",
     title: "Google AI Educator Series",
     authority: "Google for Education",
@@ -101,6 +111,12 @@ const certificationLogos: CertificationLogo[] = [
     sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
   },
   {
+    id: "claude",
+    name: "Claude by Anthropic",
+    logoSrc: "/certificates/logos/claude_logo.png",
+    sizeClass: "w-36 h-28 sm:w-56 sm:h-44",
+  },
+  {
     id: "google-cloud-community",
     name: "Google Cloud Community",
     logoSrc: "/certificates/logos/google-cloud.png",
@@ -141,6 +157,67 @@ const certificationLogos: CertificationLogo[] = [
     showName: true,
   },
 ];
+
+// Deterministic shuffled order for the second marquee row (avoids SSR hydration mismatch)
+const shuffledLogoOrder = [
+  "leetcode",
+  "claude",
+  "aws",
+  "kerala-university",
+  "google-cloud-community",
+  "udemy",
+  "google-ai",
+  "jain",
+  "hackerrank",
+  "google",
+];
+
+const shuffledCertificationLogos: CertificationLogo[] = shuffledLogoOrder
+  .map((id) => certificationLogos.find((logo) => logo.id === id))
+  .filter((logo): logo is CertificationLogo => Boolean(logo));
+
+const LogoMarqueeRow = ({
+  logos,
+  directionClass,
+}: {
+  logos: CertificationLogo[];
+  directionClass: string;
+}) => (
+  <div className={`flex w-max -my-6 sm:-my-10 ${directionClass}`}>
+    {[0, 1].map((dupIdx) => (
+      <div key={dupIdx} className="flex items-center gap-6 sm:gap-14 pr-6 sm:pr-14">
+        {logos.map((item) => (
+          <div
+            key={`${dupIdx}-${item.id}`}
+            title={item.name}
+            className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 transition-transform duration-300 hover:scale-110"
+          >
+            <div
+              className={`flex items-center justify-center shrink-0 ${
+                item.sizeClass ?? "w-24 h-24 sm:w-28 sm:h-28"
+              }`}
+            >
+              <img
+                src={item.logoSrc}
+                alt={item.name}
+                width={120}
+                height={120}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            {item.showName && (
+              <span className="text-sm sm:text-lg font-semibold text-foreground whitespace-nowrap">
+                {item.name}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+);
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -187,48 +264,16 @@ const Certifications = () => {
             Verified certifications, technical workshops, and credentials validating my technical expertise
           </p>
         </motion.div>
-        {/* Certification Authority Logos Marquee (Right to Left) */}
+        {/* Certification Authority Logos Marquees (Opposite Directions) */}
         <div
-          className="relative max-w-7xl mx-auto mb-5 overflow-hidden select-none"
+          className="relative max-w-7xl mx-auto mb-5 py-4 sm:py-6 overflow-hidden select-none flex flex-col gap-0"
           style={{
             maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
             WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
           }}
         >
-          <div className="flex w-max -my-4 sm:-my-6 animate-marquee-left">
-            {[0, 1].map((dupIdx) => (
-              <div key={dupIdx} className="flex items-center gap-6 sm:gap-14 pr-6 sm:pr-14">
-                {certificationLogos.map((item) => (
-                  <div
-                    key={`${dupIdx}-${item.id}`}
-                    title={item.name}
-                    className="flex items-center justify-center gap-2 sm:gap-2.5 shrink-0 transition-transform duration-300 hover:scale-110"
-                  >
-                    <div
-                      className={`flex items-center justify-center shrink-0 ${
-                        item.sizeClass ?? "w-24 h-24 sm:w-28 sm:h-28"
-                      }`}
-                    >
-                      <img
-                        src={item.logoSrc}
-                        alt={item.name}
-                        width={120}
-                        height={120}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    {item.showName && (
-                      <span className="text-sm sm:text-lg font-semibold text-foreground whitespace-nowrap">
-                        {item.name}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
+          <LogoMarqueeRow logos={certificationLogos} directionClass="animate-marquee-left" />
+          <LogoMarqueeRow logos={shuffledCertificationLogos} directionClass="animate-marquee-right" />
         </div>
 
         {/* Certifications Grid */}

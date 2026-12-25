@@ -142,3 +142,16 @@ All colors MUST be HSL.
 .animate-marquee-left {
   animation: marquee-left 22s linear infinite;
 }
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-right {
+  animation: marquee-right 22s linear infinite;
+}
